@@ -569,6 +569,20 @@ settings:
 }
 
 /* ------------------------------------------------------------
+   Comments — Live Preview hides the %% around %%comments%% except
+   on the line you're editing, like the backticks of `code` and the
+   ** of bold. Reading view hides comments entirely already. The
+   comment text stays faint and italic so it still reads as one.
+   ------------------------------------------------------------ */
+.markdown-source-view.is-live-preview .cm-line:not(.cm-active) .cm-comment.cm-formatting {
+  display: none;
+}
+.markdown-source-view.is-live-preview .cm-comment:not(.cm-formatting) {
+  font-style: italic;
+  opacity: 0.75;
+}
+
+/* ------------------------------------------------------------
    Palettes — presets picked in Style Settings (a class on <body>).
    Same specificity as .theme-dark but later, so they replace the
    defaults; Style Settings' own pickers (body.css-settings-manager)

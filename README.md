@@ -17,6 +17,9 @@ outlines.
 All headings are white. Grey outline borders are removed everywhere. Blue focus rings stay, and
 `---` dividers in notes stay visible.
 
+In Live Preview, the `%%` around `%%comments%%` are hidden except on the line you're editing, and
+comment text is faint and italic.
+
 ## Customising colours
 
 **Easiest:** install the [Pizdec Palettes](https://github.com/sennafaris28/pizdec-palettes) companion plugin. It gives
