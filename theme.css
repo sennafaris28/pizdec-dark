@@ -1074,6 +1074,7 @@ body:is(.pz-palette-cyberpunk, .pz-glow) .nk-card-modal input.nk-card-modal-titl
    ------------------------------------------------------------ */
 .theme-dark {
   --nk-surface: var(--pz-bg-2);
+  --nk-toolbar-bg: var(--pz-bg-2);
   --nk-raised: var(--pz-raised);
   --nk-raised-hover: var(--pz-raised-hover);
   --nk-accent-2: var(--pz-accent-2);
