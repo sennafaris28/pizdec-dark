@@ -1069,7 +1069,12 @@ body:is(.pz-palette-cyberpunk, .pz-glow) .nk-card-modal input.nk-card-modal-titl
 }
 
 /* ------------------------------------------------------------
-   NoteBoard plugin hooks (ignored when the plugin isn't installed)
+   NoteBoard look (ignored when the plugin isn't installed)
+   Since NoteBoard 1.10 the plugin ships function only and draws everything
+   from Obsidian's theme variables. The raised, shadowed, borderless look,
+   the Notion option palette, mint "create" buttons and the coloured view
+   tabs live here instead. Selectors start with "html body" so they beat the
+   plugin's own rules whatever order the two stylesheets load in.
    Board/modal: #161a1f base → #212427 panels → #414a4c cards & fields.
    ------------------------------------------------------------ */
 .theme-dark {
@@ -1081,11 +1086,634 @@ body:is(.pz-palette-cyberpunk, .pz-glow) .nk-card-modal input.nk-card-modal-titl
   --nk-on-accent-2: var(--pz-bg-0);
   --nk-modal-bg: var(--pz-bg-0);
 }
+/* Priority highlight wash: the strong colours NoteBoard used before 1.10. */
+html body {
+  --nk-tint-gray: #8b8d91;
+  --nk-tint-brown: #a87a5c;
+  --nk-tint-orange: #e8833a;
+  --nk-tint-yellow: #e3b341;
+  --nk-tint-green: #3fb950;
+  --nk-tint-blue: #4493f8;
+  --nk-tint-purple: #a371f7;
+  --nk-tint-pink: #db61a2;
+  --nk-tint-red: #f85149;
+}
+html body.theme-dark .nk-card:hover,
+html body.theme-dark .nk-card-modal-panel .nk-prop-value:hover {
+  background: var(--nk-raised-hover, var(--background-modifier-hover));
+}
+html body.theme-dark .nk-card-modal { background-color: var(--nk-modal-bg, var(--modal-background)); }
+html body .nk-toolbar { background: var(--background-primary); box-shadow: 0 6px 8px -6px rgba(15, 15, 15, 0.22); }
+html body.theme-dark .nk-toolbar { background: var(--nk-toolbar-bg, var(--background-secondary)); box-shadow: 0 6px 10px -6px rgba(0, 0, 0, 0.55); }
+html body .nk-title { color: var(--text-normal); }
+html body .nk-search { background: var(--background-modifier-form-field); border: none; }
+html body .nk-search input { border: none; background: transparent; box-shadow: none; color: var(--text-normal); }
+html body .nk-icon-btn { color: var(--text-muted); }
+html body .nk-icon-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+html body .nk-column {
+  background: var(--background-primary-alt);
+  border: none;
+  box-shadow: 0 1px 2px rgba(15, 15, 15, calc(0.04 * var(--nk-col-shadow))), 0 4px 12px rgba(15, 15, 15, calc(0.04 * var(--nk-col-shadow)));
+}
+html body.theme-dark .nk-column {
+  background: var(--nk-surface, var(--background-primary-alt));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, calc(0.15 * var(--nk-col-shadow))), 0 6px 16px rgba(0, 0, 0, calc(0.175 * var(--nk-col-shadow)));
+}
+html body .nk-column:hover {
+  box-shadow: 0 2px 4px rgba(15, 15, 15, calc(0.05 * var(--nk-col-shadow))), 0 10px 24px rgba(15, 15, 15, calc(0.07 * var(--nk-col-shadow)));
+  transform: translateY(-1px);
+}
+html body.theme-dark .nk-column:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, calc(0.175 * var(--nk-col-shadow))), 0 12px 28px rgba(0, 0, 0, calc(0.25 * var(--nk-col-shadow)));
+}
+html body .nk-column.nk-col-drop { background: var(--background-modifier-hover); }
+html body .nk-col-count { color: var(--text-faint); }
+html body .nk-col-cards.nk-col-dropzone { background: var(--background-modifier-hover); }
+html body .nk-col-footer { color: var(--text-muted); }
+html body .nk-col-footer:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+html body .nk-col-header-collapsed:hover { background: var(--background-modifier-hover); }
+html body .nk-card { background: var(--background-secondary); border: none; box-shadow: 0 1px 2px rgba(15, 15, 15, 0.08); }
+html body .nk-card-menu-btn { color: var(--text-muted); background: var(--background-primary); }
+html body .nk-card-menu-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+html body.theme-dark .nk-card { background: var(--nk-raised, var(--background-secondary-alt)); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+html body .nk-card:hover { background: var(--background-modifier-hover); }
+html body .nk-card-title { color: var(--text-normal); }
+html body .nk-prop-date,
+html body .nk-prop-check,
+html body .nk-prop-num,
+html body .nk-prop-text {
+  color: var(--text-muted);
+}
+html body .nk-drop-indicator { border: 2px dashed var(--interactive-accent); background: hsla(var(--interactive-accent-hsl), 0.12); }
+html body .nk-add-column-btn { color: var(--text-muted); }
+html body .nk-add-column-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+html body .nk-chip,
+html body .nk-col-pill {
+  color: var(--nk-fg, var(--text-normal));
+  background: var(--nk-bg, var(--background-modifier-border));
+}
+html body .nk-color-default { --nk-bg: rgba(135,131,120,0.15); --nk-fg: var(--text-normal); }
+html body .nk-color-gray { --nk-bg: #e3e2e0; --nk-fg: #37352f; }
+html body .nk-color-brown { --nk-bg: #eee0da; --nk-fg: #442a1e; }
+html body .nk-color-orange { --nk-bg: #fadec9; --nk-fg: #693c23; }
+html body .nk-color-yellow { --nk-bg: #fdecc8; --nk-fg: #604a1f; }
+html body .nk-color-green { --nk-bg: #dbeddb; --nk-fg: #1c3829; }
+html body .nk-color-blue { --nk-bg: #d3e5ef; --nk-fg: #183347; }
+html body .nk-color-purple { --nk-bg: #e8deee; --nk-fg: #412454; }
+html body .nk-color-pink { --nk-bg: #f5e0e9; --nk-fg: #5c1f41; }
+html body .nk-color-red { --nk-bg: #ffe2dd; --nk-fg: #5d1715; }
+html body.theme-dark .nk-color-default { --nk-bg: rgba(255,255,255,0.055); --nk-fg: var(--text-normal); }
+html body.theme-dark .nk-color-gray { --nk-bg: #5a5a5a; --nk-fg: #e6e6e4; }
+html body.theme-dark .nk-color-brown { --nk-bg: #603b2c; --nk-fg: #eadfd9; }
+html body.theme-dark .nk-color-orange { --nk-bg: #854c1d; --nk-fg: #f8e0cd; }
+html body.theme-dark .nk-color-yellow { --nk-bg: #89632a; --nk-fg: #faeccb; }
+html body.theme-dark .nk-color-green { --nk-bg: #2b593f; --nk-fg: #d7ecd9; }
+html body.theme-dark .nk-color-blue { --nk-bg: #28456c; --nk-fg: #d2e4f0; }
+html body.theme-dark .nk-color-purple { --nk-bg: #492f64; --nk-fg: #e6ddee; }
+html body.theme-dark .nk-color-pink { --nk-bg: #69314c; --nk-fg: #f4dfe9; }
+html body.theme-dark .nk-color-red { --nk-bg: #6e3630; --nk-fg: #ffe0db; }
+html body .nk-card-modal input.nk-card-modal-title { border: none; background: transparent; box-shadow: none; color: var(--text-normal); }
+html body .nk-card-modal input.nk-card-modal-title:focus { box-shadow: none; }
+html body .nk-card-modal input.nk-card-modal-title::placeholder { color: var(--text-faint); }
+html body .nk-prop-label { color: var(--text-muted); }
+html body .nk-prop-value input[type="text"],
+html body .nk-prop-value input[type="number"],
+html body .nk-prop-value input[type="date"] {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+}
+html body .nk-prop-value input[type="text"]:hover,
+html body .nk-prop-value input[type="number"]:hover,
+html body .nk-prop-value input[type="date"]:hover {
+  background: var(--background-modifier-hover);
+}
+html body .nk-prop-value input:focus { background: var(--background-modifier-form-field); }
+html body .nk-select-box:hover { background: var(--background-modifier-hover); }
+html body .nk-select-empty { color: var(--text-faint); }
+html body .nk-add-prop { color: var(--text-muted); }
+html body .nk-add-prop:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+html body .nk-card-divider { border: none; }
+html body .nk-card-render { border: 1px solid var(--background-modifier-border); background: var(--background-primary); }
+html body .nk-card-render:hover { border-color: var(--background-modifier-border-hover); }
+html body .nk-render-empty { color: var(--text-faint); }
+html body .nk-card-editor-host { border: 1px solid var(--background-modifier-border); }
+html body .nk-card-body { border: 1px solid var(--background-modifier-border); background: var(--background-primary); color: var(--text-normal); }
+html body .nk-danger { color: var(--text-error); }
+html body .nk-card-modal button.nk-btn { border: none; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); color: #fff; }
+html body .nk-card-modal button.nk-btn:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+html body .nk-card-modal button.nk-btn-red { background: #d64545; }
+html body .nk-card-modal button.nk-btn-green { background: #2e9e5b; }
+html body .nk-card-modal button.nk-btn-blue { background: var(--interactive-accent); }
+html body .nk-card-modal-panel {
+  background: var(--background-primary-alt);
+  box-shadow: 0 1px 2px rgba(15, 15, 15, 0.04), 0 4px 12px rgba(15, 15, 15, 0.05);
+}
+html body.theme-dark .nk-card-modal-panel {
+  background: var(--nk-surface, var(--background-primary-alt));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15), 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+html body .nk-card-modal-panel .nk-prop-value { background: var(--background-secondary); box-shadow: 0 1px 2px rgba(15, 15, 15, 0.08); }
+html body.theme-dark .nk-card-modal-panel .nk-prop-value {
+  background: var(--nk-raised, var(--background-secondary-alt));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+html body .nk-card-modal-panel .nk-prop-value:hover { background: var(--background-modifier-hover); }
+html body .nk-card-modal-panel .nk-prop-value:focus-within { box-shadow: 0 0 0 2px var(--interactive-accent), 0 2px 6px rgba(0, 0, 0, 0.2); }
+html body .nk-card-modal-panel .nk-prop-value input[type="text"],
+html body .nk-card-modal-panel .nk-prop-value input[type="number"],
+html body .nk-card-modal-panel .nk-prop-value input[type="text"]:hover,
+html body .nk-card-modal-panel .nk-prop-value input[type="number"]:hover,
+html body .nk-card-modal-panel .nk-prop-value input:focus,
+html body .nk-card-modal-panel .nk-select-box:hover {
+  background: transparent;
+  box-shadow: none;
+}
+html body .nk-card-modal-panel .nk-prop-readonly .nk-prop-value,
+html body .nk-card-modal-panel .nk-prop-readonly .nk-prop-value:hover,
+html body.theme-dark .nk-card-modal-panel .nk-prop-readonly .nk-prop-value,
+html body.theme-dark .nk-card-modal-panel .nk-prop-readonly .nk-prop-value:hover {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+html body .nk-card-modal .nk-card-render,
+html body .nk-card-modal .nk-card-editor-host,
+html body .nk-card-modal .nk-card-body {
+  border: none;
+  background: var(--background-secondary);
+  box-shadow: 0 1px 2px rgba(15, 15, 15, 0.06), 0 4px 12px rgba(15, 15, 15, 0.06);
+}
+html body.theme-dark .nk-card-modal .nk-card-render,
+html body.theme-dark .nk-card-modal .nk-card-editor-host,
+html body.theme-dark .nk-card-modal .nk-card-body {
+  background: var(--nk-surface, var(--background-primary-alt));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15), 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+html body .nk-card-modal .nk-card-editor-host .workspace-leaf-content,
+html body .nk-card-modal .nk-card-editor-host .view-content,
+html body .nk-card-modal .nk-card-editor-host .cm-editor {
+  background: transparent;
+}
+html body .nk-settings-modal h4 { color: var(--text-normal); }
+html body .nk-toggle-chip { border: 1px solid var(--background-modifier-border); background: var(--background-modifier-hover); color: var(--text-muted); }
+html body .nk-toggle-chip.is-on { background: var(--interactive-accent); color: var(--text-on-accent); border-color: var(--interactive-accent); }
+html body .nk-muted { color: var(--text-faint); }
+html body .nk-swatch { background: var(--nk-bg) !important; }
+html body .nk-cp-label { color: var(--text-muted); }
+html body .nk-cp-chip:hover { transform: translateY(-1px); }
+html body .nk-chip.nk-cp-custom {
+  background: transparent;
+  color: var(--text-muted);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border-hover, var(--background-modifier-border));
+}
+html body .nk-chip.nk-cp-custom:hover,
+html body .nk-chip.nk-cp-custom.is-open {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+html body .nk-cp-panel { background: var(--background-secondary); }
+html body .nk-cp-hexinput.is-invalid { box-shadow: 0 0 0 2px var(--text-error); }
+html body .nk-prompt-row { border: none; }
+html body .nk-icon-big:hover { background: var(--background-modifier-hover); }
+html body .nk-icon-add { color: var(--text-faint); }
+html body .nk-icon-add:hover { background: var(--background-modifier-hover); color: var(--text-muted); }
+html body .nk-emoji-search {
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-modifier-form-field);
+  color: var(--text-normal);
+}
+html body .nk-emoji-remove { color: var(--text-muted); }
+html body .nk-emoji-cell:hover { background: var(--background-modifier-hover); }
+html body .nk-emoji-empty { color: var(--text-faint); }
+html body .nk-seg { background: var(--background-modifier-form-field); }
+html body .nk-seg-btn,
+html body .nk-seg-solo {
+  color: var(--text-muted);
+}
+html body .nk-seg-btn:hover,
+html body .nk-seg-solo:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+html body .nk-seg-btn.is-active { color: var(--text-normal); background: var(--background-secondary); box-shadow: 0 1px 3px rgba(15, 15, 15, 0.12); }
+html body.theme-dark .nk-seg-btn.is-active { background: var(--nk-raised, var(--background-secondary-alt)); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+html body .nk-seg-solo { background: var(--background-modifier-form-field); }
+html body .nk-card-quest { color: var(--text-muted); }
+html body .nk-tl-grid {
+  --nk-tl-surface: var(--background-primary-alt);
+  --nk-tl-card: var(--background-secondary);
+  --nk-tl-faint: rgba(0, 0, 0, 0.04);
+  --nk-tl-major: rgba(0, 0, 0, 0.09);
+  --nk-tl-label-shadow: 6px 0 14px -6px rgba(15, 15, 15, 0.18);
+}
+html body.theme-dark .nk-tl-grid {
+  --nk-tl-surface: var(--nk-surface, var(--background-primary-alt));
+  --nk-tl-card: var(--nk-raised, var(--background-secondary-alt));
+  --nk-tl-faint: rgba(255, 255, 255, 0.03);
+  --nk-tl-major: rgba(255, 255, 255, 0.075);
+  --nk-tl-label-shadow: 8px 0 16px -6px rgba(0, 0, 0, 0.55);
+}
+html body .nk-tl-gridline { background: var(--nk-tl-faint); }
+html body .nk-tl-gridline.is-major { background: var(--nk-tl-major); }
+html body .nk-tl-axis { background: var(--background-primary); box-shadow: 0 6px 8px -6px rgba(15, 15, 15, 0.2); }
+html body.theme-dark .nk-tl-axis { box-shadow: 0 6px 10px -6px rgba(0, 0, 0, 0.55); }
+html body .nk-tl-corner { color: var(--text-faint); background: var(--background-primary); }
+html body .nk-tl-tick { color: var(--text-faint); }
+html body .nk-tl-tick.is-major { color: var(--text-muted); }
+html body .nk-tl-today { background: var(--nk-accent-2, var(--interactive-accent)); }
+html body .nk-tl-hover { background: var(--text-faint); }
+html body .nk-tl-today-pill { color: var(--nk-on-accent-2, #fff); background: var(--nk-accent-2, var(--interactive-accent)); }
+html body .nk-tl-hover-pill { color: var(--text-normal); background: var(--background-secondary); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+html body .nk-tl-label { background: var(--nk-tl-surface); box-shadow: var(--nk-tl-label-shadow); }
+html body .nk-tl-qmeta { color: var(--text-muted); }
+html body .nk-tl-mini { background: rgba(127, 127, 127, 0.2); }
+html body .nk-tl-mini-fill { background: var(--interactive-accent); }
+html body .nk-tl-block.is-drop-label .nk-tl-label { background: hsla(var(--interactive-accent-hsl), 0.14); }
+html body .nk-tl-block.is-drop-label .nk-tl-headrow .nk-tl-qmeta-txt::after { color: var(--interactive-accent); }
+html body .nk-tl-baseline { background: var(--nk-tl-major); }
+html body .nk-tl-bar::before { background: var(--nk-bg, var(--interactive-accent)); }
+html body .nk-tl-bar-fill { background: var(--nk-bg, var(--interactive-accent)); }
+html body .nk-tl-diamond {
+  background: var(--nk-bg, var(--text-muted));
+  border: 1.5px solid var(--nk-fg, transparent);
+  box-shadow: 0 0 0 2px var(--background-primary);
+}
+html body .nk-tl-diamond.is-overdue { box-shadow: 0 0 0 2px var(--background-primary), 0 0 0 4px #e5534b; }
+html body .nk-tl-cluster { color: #fff; background: var(--interactive-accent); box-shadow: 0 0 0 2px var(--background-primary); }
+html body .nk-tl-cluster.is-overdue { background: #e5534b; }
+html body .nk-tl-dname { color: var(--text-muted); }
+html body .nk-tl-dlabel { color: var(--text-muted); }
+html body .nk-tl-dlabel.is-overdue { color: #e5534b; }
+html body .nk-tl-taskrow:hover > .nk-tl-track { background: var(--nk-tl-faint); }
+html body .nk-tl-task { color: var(--text-normal); }
+html body .nk-tl-task:hover { background: var(--background-modifier-hover); }
+html body .nk-tl-nodate { color: var(--text-faint); }
+html body .nk-tl-sdot { background: var(--nk-bg, var(--text-faint)); }
+html body .nk-tl-add { color: var(--text-muted); }
+html body .nk-tl-add:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+html body .nk-tl-card,
+html body .nk-tl-chip {
+  background: var(--nk-tl-card);
+  box-shadow: 0 1px 3px rgba(15, 15, 15, 0.1);
+  color: var(--text-normal);
+}
+html body.theme-dark .nk-tl-card,
+html body.theme-dark .nk-tl-chip {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+html body .nk-tl-card:hover,
+html body .nk-tl-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+html body .nk-tl-cdate { color: var(--text-faint); }
+html body .nk-tl-card.is-overdue { box-shadow: inset 2px 0 0 #e5534b, 0 2px 6px rgba(0, 0, 0, 0.3); }
+html body .nk-tl-card.is-overdue .nk-tl-cdate { color: #e5534b; }
+html body .nk-tl-tray-toggle { color: var(--text-muted); }
+html body .nk-tl-tray-toggle:hover { color: var(--text-normal); }
+html body .nk-tl-guide { background: var(--interactive-accent); }
+html body .nk-tl-guide-label { color: #fff; background: var(--interactive-accent); }
+html body .nk-tl-bucket-hl { background: hsla(var(--interactive-accent-hsl), 0.12); }
+html body .nk-tl-empty { color: var(--text-muted); }
+html body .nk-quest-banner { background: var(--background-primary-alt); box-shadow: 0 2px 8px rgba(15, 15, 15, 0.08); }
+html body.theme-dark .nk-quest-banner { background: var(--nk-surface, var(--background-primary-alt)); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
+html body .nk-qb-meta { color: var(--text-muted); }
+html body .nk-qb-updated { color: var(--text-faint); }
+html body .nk-qb-baseline { background: rgba(127, 127, 127, 0.22); }
+html body .nk-qb-bar::before { background: var(--nk-bg, var(--interactive-accent)); }
+html body .nk-qb-bar-fill { background: var(--nk-bg, var(--interactive-accent)); }
+html body .nk-qb-end { color: var(--text-faint); }
+html body .nk-qb-today { background: var(--nk-accent-2, var(--interactive-accent)); }
+html body .nk-qb-diamond {
+  background: var(--nk-bg, var(--text-muted));
+  border: 1.5px solid var(--nk-fg, transparent);
+  box-shadow: 0 0 0 2px var(--background-primary-alt);
+}
+html body.theme-dark .nk-qb-diamond { box-shadow: 0 0 0 2px var(--nk-surface, var(--background-primary-alt)); }
+html body .nk-qb-diamond.is-overdue { box-shadow: 0 0 0 2px var(--background-primary-alt), 0 0 0 3.5px #e5534b; }
+html body .nk-qb-diamond.is-self { box-shadow: 0 0 0 2px var(--background-primary-alt), 0 0 0 4px var(--interactive-accent); }
+html body .nk-qb-self { color: #fff; background: var(--interactive-accent); }
+html body .nk-jr { --nk-jr-surface: var(--background-primary-alt); --nk-jr-card: var(--background-secondary); --nk-jr-faint: rgba(0, 0, 0, 0.1); }
+html body.theme-dark .nk-jr {
+  --nk-jr-surface: var(--nk-surface, var(--background-primary-alt));
+  --nk-jr-card: var(--nk-raised, var(--background-secondary-alt));
+  --nk-jr-faint: rgba(255, 255, 255, 0.09);
+}
+html body .nk-jr-head { background: var(--nk-jr-surface); box-shadow: 0 2px 8px rgba(15, 15, 15, 0.08); }
+html body.theme-dark .nk-jr-head { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+html body .nk-jr-qmeta { color: var(--text-muted); }
+html body .nk-jr-line { background: var(--nk-jr-faint); }
+html body .nk-jr-walked { background: var(--nk-bg, var(--interactive-accent)); }
+html body .nk-jr-start { background: var(--nk-bg, var(--interactive-accent)); box-shadow: 0 0 0 3px var(--background-primary); }
+html body .nk-jr-node {
+  color: var(--text-muted);
+  background: var(--background-primary);
+  border: 2px solid var(--nk-bg, var(--text-faint));
+  box-shadow: 0 0 0 3px var(--background-primary);
+}
+html body .nk-jr-node.is-done { color: var(--nk-fg, #fff); background: var(--nk-bg, var(--interactive-accent)); }
+html body .nk-jr-node.is-overdue { border-color: #e5534b; }
+html body .nk-jr-node.is-add { color: var(--text-faint); }
+html body .nk-jr-node.is-add:hover { color: var(--interactive-accent); border-color: var(--interactive-accent); }
+html body .nk-jr-stem { background: var(--nk-jr-faint); }
+html body .nk-jr-card { background: var(--nk-jr-card); box-shadow: 0 1px 3px rgba(15, 15, 15, 0.1); }
+html body.theme-dark .nk-jr-card { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+html body .nk-jr-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+html body .nk-jr-card.is-overdue { box-shadow: inset 2px 0 0 #e5534b, 0 2px 6px rgba(0, 0, 0, 0.3); }
+html body .nk-jr-ctitle { color: var(--text-normal); }
+html body .nk-jr-cdate { color: var(--text-faint); }
+html body .nk-jr-card.is-overdue .nk-jr-cdate { color: #e5534b; }
+html body .nk-jr-ghost { color: var(--text-faint); background: var(--nk-jr-faint); }
+html body .nk-jr-ghost:hover { color: var(--text-normal); }
+html body .nk-jr-drop { background: var(--interactive-accent); }
+html body .nk-jr-empty { color: var(--text-muted); }
+html body .nk-pressing { box-shadow: 0 0 0 2px var(--interactive-accent) !important; }
+html body .nk-jr-goal { color: var(--text-muted); }
+html body .nk-jr-goal-label { color: var(--text-normal); }
+html body .nk-jr-rail,
+html body .nk-jr-tick {
+  background: var(--nk-jr-faint);
+}
+html body .nk-jr-branch { color: var(--text-muted); background: var(--background-primary); box-shadow: 0 0 0 1px var(--nk-jr-faint); }
+html body .nk-jr-card.is-stack-target { box-shadow: 0 0 0 2px var(--interactive-accent), 0 4px 12px rgba(0, 0, 0, 0.3); }
+html body .nk-jr-card.is-stack-target::after { color: var(--interactive-accent); }
+html body .nk-tl-resize::after { background: transparent; }
+html body .nk-tl-resize:hover::after,
+html body .nk-tl-grid.is-resizing .nk-tl-resize::after {
+  background: var(--interactive-accent);
+}
+html body .nk-qtype { background: var(--background-modifier-form-field); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
+html body .nk-qtype:hover { background: var(--background-modifier-hover); }
+html body .nk-qtype-desc { color: var(--text-muted); }
+html body .nk-col-radiant,
+html body .nk-jr-radiant {
+  color: var(--interactive-accent);
+}
+html body .nk-jr-line.is-tail { background: none; transform: translateY(-1px); }
+html body .nk-jr-infinity { color: var(--text-faint); }
+html body .nk-jr-dot {
+  background: var(--background-primary);
+  border: 2px solid var(--nk-bg, var(--text-faint));
+  box-shadow: 0 0 0 3px var(--background-primary);
+}
+html body .nk-jr-dot.is-done { background: var(--nk-bg, var(--interactive-accent)); }
+html body .nk-jr-dot.is-overdue { border-color: #e5534b; }
+html body .nk-jr-lane.is-drop-target { background: hsla(var(--interactive-accent-hsl), 0.08); }
+html body .nk-jr-newquest { color: var(--text-muted); background: var(--nk-jr-surface); box-shadow: 0 2px 8px rgba(15, 15, 15, 0.08); }
+html body .nk-jr-newquest:hover { color: var(--text-normal); }
+html body .nk-jr-node.is-abandoned { color: #fff; background: #d64545; border-color: #d64545; }
+html body .nk-jr-dot.is-abandoned { background: #d64545; border-color: #d64545; }
+html body .nk-jr-x { color: #d64545; }
+html body .nk-tl-diamond.is-abandoned,
+html body .nk-qb-diamond.is-abandoned {
+  background: #d64545;
+  border-color: #d64545;
+}
+html body { --nk-parked: #d9902f; }
+html body .nk-jr-node.is-parked { color: var(--nk-parked); background: var(--background-primary); border: 2px dashed var(--nk-parked); }
+html body .nk-jr-dot.is-parked { background: var(--background-primary); border: 2px dashed var(--nk-parked); }
+html body .nk-jr-card.is-parked,
+html body .nk-tl-card.is-parked,
+html body .nk-tl-chip.is-parked {
+  box-shadow: inset 2px 0 0 var(--nk-parked), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+html body .nk-jr-card.is-parked:hover,
+html body .nk-tl-card.is-parked:hover,
+html body .nk-tl-chip.is-parked:hover {
+  box-shadow: inset 2px 0 0 var(--nk-parked), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+html body .nk-tl-task.is-parked { box-shadow: inset 2px 0 0 var(--nk-parked); }
+html body .nk-tl-diamond.is-parked,
+html body .nk-qb-diamond.is-parked {
+  background: transparent;
+  border: 2px dashed var(--nk-parked);
+}
+html body .nk-datefield.is-invalid .nk-datefield-input { box-shadow: 0 0 0 2px #d64545; }
+html body .nk-datefield-btn { color: var(--text-muted); }
+html body .nk-datefield-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+html body .nk-datefield-btn.is-active { background: var(--background-modifier-hover); color: var(--text-normal); }
+html body .nk-cal {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border-hover, var(--background-modifier-border));
+  box-shadow: var(--shadow-s, 0 4px 16px rgba(0, 0, 0, 0.35));
+  color: var(--text-normal);
+}
+html body .nk-cal-wd { color: var(--text-faint); }
+html body .nk-cal-day:hover,
+html body .nk-cal-day.is-focused {
+  background: var(--background-modifier-hover);
+}
+html body .nk-cal-day.is-weekend { color: var(--text-muted); }
+html body .nk-cal-day.is-other { color: var(--text-faint); }
+html body .nk-cal-day.is-today { box-shadow: inset 0 0 0 1px var(--interactive-accent); color: var(--text-accent); }
+html body .nk-cal-day.is-selected,
+html body .nk-cal-day.is-selected:hover {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  box-shadow: none;
+}
+html body .nk-jr-archived { color: var(--text-faint); }
+html body .nk-touch-ghost { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important; }
+html body .nk-sp-dates { color: var(--text-muted); }
+html body .nk-sp-badge { background: var(--interactive-accent); color: var(--text-on-accent); }
+html body .nk-sp-stat-label { color: var(--text-muted); }
+html body .nk-sp-hint { color: var(--text-muted); }
+html body .nk-sp-hint-link { color: var(--text-accent); }
+html body .nk-sp-empty { color: var(--text-faint); }
+html body .nk-sp-reason { color: var(--text-muted); background: var(--background-modifier-hover); }
+html body .nk-sp-reason.is-carried { color: #fff; background: #d9730d; }
+html body .nk-sp-reason.is-closed { color: #fff; background: #448361; }
+html body .nk-sp-reason.is-active { color: #fff; background: var(--interactive-accent); }
+html body {
+  --nk-add: #2f9e6e;
+  --nk-add-box: color-mix(in srgb, var(--nk-add) 10%, var(--background-primary));
+  --nk-add-box-hover: color-mix(in srgb, var(--nk-add) 18%, var(--background-primary));
+  --nk-add-line: color-mix(in srgb, var(--nk-add) 45%, transparent);
+}
+html body.theme-dark {
+  --nk-add: #8fe3bf;
+  --nk-add-box: color-mix(in srgb, var(--nk-add) 9%, var(--nk-raised, var(--background-secondary-alt)));
+  --nk-add-box-hover: color-mix(in srgb, var(--nk-add) 16%, var(--nk-raised-hover, var(--background-secondary-alt)));
+  --nk-add-line: color-mix(in srgb, var(--nk-add) 40%, transparent);
+}
+html body {
+  --nk-add-shadow: 0 1px 2px rgba(15, 15, 15, 0.08), 0 3px 8px rgba(15, 15, 15, 0.08);
+  --nk-add-shadow-hover: 0 2px 4px rgba(15, 15, 15, 0.1), 0 8px 18px rgba(15, 15, 15, 0.12);
+}
+html body.theme-dark {
+  --nk-add-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 10px rgba(0, 0, 0, 0.3);
+  --nk-add-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 10px 22px rgba(0, 0, 0, 0.4);
+}
+html body .nk-jr-newquest,
+html body .nk-jr-ghost,
+html body .nk-dy-newtask,
+html body .nk-col-footer,
+html body .nk-add-column-btn,
+html body .nk-tl-add {
+  color: var(--nk-add);
+  background: var(--nk-add-box);
+  border: none;
+  box-shadow: var(--nk-add-shadow);
+}
+html body .nk-jr-newquest:hover,
+html body .nk-jr-ghost:hover,
+html body .nk-dy-newtask:hover,
+html body .nk-col-footer:hover,
+html body .nk-add-column-btn:hover,
+html body .nk-tl-add:hover {
+  color: var(--nk-add);
+  background: var(--nk-add-box-hover);
+  box-shadow: var(--nk-add-shadow-hover);
+  transform: translateY(-1px);
+}
+html body .nk-jr-newquest:active,
+html body .nk-jr-ghost:active,
+html body .nk-dy-newtask:active,
+html body .nk-col-footer:active,
+html body .nk-add-column-btn:active,
+html body .nk-tl-add:active {
+  box-shadow: var(--nk-add-shadow);
+  transform: translateY(0);
+}
+html body .nk-jr-newquest .nk-footer-icon,
+html body .nk-jr-ghost .nk-footer-icon,
+html body .nk-dy-newtask .nk-footer-icon,
+html body .nk-col-footer .nk-footer-icon,
+html body .nk-add-column-btn .nk-footer-icon,
+html body .nk-tl-add .nk-footer-icon,
+html body .nk-add-prop .nk-footer-icon {
+  color: var(--nk-add);
+}
+html body .nk-jr-node.is-add { color: var(--nk-add); border-color: var(--nk-add-line); background: var(--nk-add-box); }
+html body .nk-jr-node.is-add:hover { color: var(--nk-add); border-color: var(--nk-add); background: var(--nk-add-box-hover); }
+html body .nk-col-actions .nk-icon-btn[aria-label="New card"] { color: var(--nk-add); }
+html body .nk-card-quest.is-inherited { color: var(--text-accent); }
+html body .nk-daily { --nk-dy-surface: var(--background-primary-alt); --nk-dy-card: var(--background-secondary); }
+html body.theme-dark .nk-daily {
+  --nk-dy-surface: var(--nk-surface, var(--background-primary-alt));
+  --nk-dy-card: var(--nk-raised, var(--background-secondary-alt));
+}
+html body .nk-dy-rel { color: var(--text-muted); }
+html body .nk-dy-tree,
+html body .nk-dy-plan {
+  background: var(--nk-dy-surface);
+  box-shadow: 0 2px 8px rgba(15, 15, 15, 0.08);
+}
+html body.theme-dark .nk-dy-tree,
+html body.theme-dark .nk-dy-plan {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+html body .nk-dy-ghead { background: var(--nk-dy-surface); }
+html body .nk-dy-ghead:hover { background: var(--background-modifier-hover); }
+html body .nk-dy-chev { color: var(--text-faint); }
+html body .nk-dy-trow:hover { background: var(--background-modifier-hover); }
+html body .nk-dy-trow.is-closed .nk-dy-ttitle { color: var(--text-faint); }
+html body .nk-dy-trow.is-planned .nk-dy-ttitle { color: var(--text-muted); }
+html body .nk-dy-dot { background: var(--nk-bg, var(--text-faint)); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
+html body .nk-dy-tdue { color: var(--text-faint); }
+html body .nk-dy-tdue.is-overdue { color: #e5484d; }
+html body .nk-dy-add {
+  color: var(--nk-add, var(--interactive-accent));
+  border: none;
+  background: var(--nk-add-box, var(--background-secondary));
+  box-shadow: var(--nk-add-shadow, 0 1px 3px rgba(0, 0, 0, 0.3));
+}
+html body .nk-dy-add:hover { box-shadow: var(--nk-add-shadow-hover, 0 3px 8px rgba(0, 0, 0, 0.35)); transform: translateY(-1px); }
+html body .nk-dy-trow.is-planned .nk-dy-add { color: var(--nk-check-fg, #fff); background: var(--nk-check, #448361); }
+html body .nk-dy-empty { color: var(--text-muted); }
+html body .nk-dy-leftover { background: hsla(var(--interactive-accent-hsl), 0.08); border: 1px dashed hsla(var(--interactive-accent-hsl), 0.45); }
+html body .nk-dy-lhead { color: var(--text-muted); }
+html body .nk-dy-lchip { background: var(--nk-dy-card); color: var(--text-normal); }
+html body .nk-dy-lchip:hover { color: var(--interactive-accent); }
+html body .nk-dy-drophint { color: var(--text-muted); border: 1px dashed var(--background-modifier-border); }
+html body .nk-dy-dropline { background: var(--interactive-accent); }
+html body .nk-dy-item { background: var(--nk-dy-card); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+html body .nk-dy-item:hover { background: var(--nk-raised-hover, var(--background-modifier-hover)); }
+html body .nk-dy-item.is-parked { box-shadow: inset 2px 0 0 var(--nk-parked, #d9902f), 0 1px 3px rgba(0, 0, 0, 0.12); }
+html body .nk-dy-item.is-done .nk-dy-ititle,
+html body .nk-dy-item.is-abandoned .nk-dy-ititle {
+  color: var(--text-faint);
+}
+html body .nk-dy-check { border: 2px solid var(--text-faint); color: var(--text-on-accent); }
+html body .nk-dy-check:hover { border-color: var(--interactive-accent); }
+html body .nk-dy-check.is-on { color: var(--nk-check-fg, #fff); background: var(--nk-check, #448361); border-color: var(--nk-check, #448361); }
+html body .nk-dy-check.is-cancelled { background: #8b8d91; border-color: #8b8d91; }
+html body .nk-dy-streak { color: var(--text-faint); }
+html body .nk-tl-planned { background: hsla(var(--interactive-accent-hsl), 0.35); }
+html body .nk-tl-planned.is-today { background: var(--interactive-accent); }
+html body .nk-sp-reason.is-planned { color: #fff; background: #6940a5; }
+html body .nk-seg-btn .nk-btn-icon { color: var(--nk-seg-c, var(--text-muted)); }
+html body .nk-seg-btn[data-seg="board"] { --nk-seg-c: #7aa2ff; }
+html body .nk-seg-btn[data-seg="journey"] { --nk-seg-c: #f0a35e; }
+html body .nk-seg-btn[data-seg="timeline"] { --nk-seg-c: #b48cf0; }
+html body .nk-seg-btn[data-seg="sprint"] { --nk-seg-c: #f2d36b; }
+html body .nk-seg-btn[data-seg="daily"] { --nk-seg-c: #5fd3a8; }
+html body .nk-seg-btn[data-seg="quest"] { --nk-seg-c: #f0a35e; }
+html body .nk-seg-btn[data-seg="status"] { --nk-seg-c: #7aa2ff; }
+html body .nk-seg-btn[data-seg="rows"],
+html body .nk-seg-btn[data-seg="week"] {
+  --nk-seg-c: #5fd3a8;
+}
+html body .nk-seg-btn[data-seg="weeks"],
+html body .nk-seg-btn[data-seg="month"] {
+  --nk-seg-c: #f2a7c3;
+}
+html body .nk-seg-btn[data-seg="quarter"] { --nk-seg-c: #b48cf0; }
+html body.theme-light .nk-seg-btn[data-seg="board"],
+html body.theme-light .nk-seg-btn[data-seg="status"] {
+  --nk-seg-c: #3b6fe0;
+}
+html body.theme-light .nk-seg-btn[data-seg="journey"],
+html body.theme-light .nk-seg-btn[data-seg="quest"] {
+  --nk-seg-c: #c46a1c;
+}
+html body.theme-light .nk-seg-btn[data-seg="timeline"],
+html body.theme-light .nk-seg-btn[data-seg="quarter"] {
+  --nk-seg-c: #7d4fd0;
+}
+html body.theme-light .nk-seg-btn[data-seg="sprint"] { --nk-seg-c: #b08a00; }
+html body.theme-light .nk-seg-btn[data-seg="daily"],
+html body.theme-light .nk-seg-btn[data-seg="rows"],
+html body.theme-light .nk-seg-btn[data-seg="week"] {
+  --nk-seg-c: #1f9a6e;
+}
+html body.theme-light .nk-seg-btn[data-seg="weeks"],
+html body.theme-light .nk-seg-btn[data-seg="month"] {
+  --nk-seg-c: #c2477a;
+}
+html body .nk-hl::before { background: color-mix(in srgb, var(--nk-hl) 11%, transparent); }
+html body.theme-dark .nk-hl::before { background: color-mix(in srgb, var(--nk-hl) 14%, transparent); }
+html body .nk-dy-group.is-unfinished .nk-dy-ghead { color: var(--text-normal); }
+html body .nk-dy-gicon { color: var(--nk-parked, #d9902f); }
+html body .nk-dy-unfinished-pill { --nk-bg: color-mix(in srgb, var(--nk-parked, #d9902f) 22%, transparent); --nk-fg: var(--text-normal); }
+html body .nk-dy-tquest { background: var(--nk-bg); color: var(--nk-fg, var(--text-muted)); }
+html body .nk-dy-tfrom { color: var(--nk-parked, #d9902f); }
+html body .nk-dy-ghead.is-drop-target { background: hsla(var(--interactive-accent-hsl), 0.22); }
+html body .nk-time-chip { color: var(--text-muted); }
+html body .nk-created-chip { color: var(--text-faint); }
+html body .nk-timer { background: var(--background-modifier-hover); }
+html body .nk-timer.is-running { color: #5fd3a8; background: rgba(95, 211, 168, 0.14); }
+html body.theme-light .nk-timer.is-running { color: #1f9a6e; background: rgba(31, 154, 110, 0.12); }
+html body .nk-toolbar { border-bottom: none; }
+html body .nk-card-modal-panel .nk-prop-value { border: none; }
+html body .nk-tl-axis { border-bottom: none; }
+html body .nk-tl-label { border-right: none; }
+html body .nk-tl-card { border: none; }
+html body .nk-tl-chip { border: none; }
+html body .nk-quest-banner { border: none; }
+html body .nk-jr-head { border: none; }
+html body .nk-jr-card { border: none; }
+html body .nk-dy-tree { border: none; }
+html body .nk-dy-plan { border: none; }
+html body .nk-dy-item { border: none; }
+
 /* Card modal: the body area is the same tone as a note, so the modal reads
    like the note it opens (panels and fields float on it, as in the note). */
-.theme-dark .nk-card-modal .nk-card-render,
-.theme-dark .nk-card-modal .nk-card-editor-host,
-.theme-dark .nk-card-modal .nk-card-body {
+html body.theme-dark .nk-card-modal .nk-card-render,
+html body.theme-dark .nk-card-modal .nk-card-editor-host,
+html body.theme-dark .nk-card-modal .nk-card-body {
   background: var(--pz-bg-0);
   box-shadow: none; /* same level as the modal, nothing to lift it from */
 }
